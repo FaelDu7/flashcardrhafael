@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flashcards Jovens</title>
+  <style>
+    :root {
+      --text-color: #fff;
+      --card-front-color: #1a1a1a; /* quase preto */
+      --card-back-color: #e63946;  /* vermelho vibrante */
+    }
+
+    body {
+      background: linear-gradient(135deg, #000000, #e63946); /* preto para vermelho */
+      color: var(--text-color);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 4rem 2rem;
+      gap: 3rem; /* espaço maior entre cards */
+      max-width: 1200px;
+    }
+
+    .cartao {
+      margin: 1.5rem;
+      height: 18rem;
+      flex-grow: 1;
+      flex-basis: calc(25% - 3rem);
+      perspective: 1000px;
+    }
+
+    .cartao__conteudo {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease, box-shadow 0.3s ease;
+    }
+
+    .cartao__conteudo:hover {
+      box-shadow: 0 12px 40px rgba(230, 57, 70, 0.7);
+      transform: scale(1.05);
+    }
+
+    .cartao.active .cartao__conteudo {
+      transform: rotateY(180deg);
+    }
+
+    .cartao__face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+
+    .cartao__pergunta {
+      background: var(--card-front-color);
+      color: var(--text-color);
+      font-weight: 600;
+    }
+
+    .cartao__resposta {
+      background: var(--card-back-color);
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.8);
+      transform: rotateY(180deg);
+    }
+
+    .cartao__conteudo h3 {
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1rem;
+      padding: 0.4rem 0.8rem;
+      border: 2px solid #fff;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    footer {
+      background: transparent;
+      color: #ccc;
+      position: fixed;
+      bottom: 1rem;
+      text-align: center;
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="container"></section>
+  </main>
+
+  <footer>
+    <p>Projeto Flashcards - Rhafael </p>
+  </footer>
+
+  <script>
+    function criaCartao(categoria, pergunta, resposta) {
+      let container = document.getElementById("container");
+
+      let cartao = document.createElement("article");
+      cartao.className = "cartao";
+
+      let conteudo = document.createElement("div");
+      conteudo.className = "cartao__conteudo";
+
+      let titulo = document.createElement("h3");
+      titulo.textContent = categoria;
+
+      let frente = document.createElement("div");
+      frente.className = "cartao__face cartao__pergunta";
+      frente.innerHTML = `<p>${pergunta}</p>`;
+
+      let verso = document.createElement("div");
+      verso.className = "cartao__face cartao__resposta";
+      verso.innerHTML = `<p>${resposta}</p>`;
+
+      conteudo.appendChild(titulo);
+      conteudo.appendChild(frente);
+      conteudo.appendChild(verso);
+      cartao.appendChild(conteudo);
+
+      cartao.addEventListener("click", () => {
+        cartao.classList.toggle("active");
+      });
+
+      container.appendChild(cartao);
+    }
+
+    // Perguntas novas
+    criaCartao("TikTok","Qual é o nome do recurso de vídeos curtos que bombou na rede?","É o Reels no Instagram e Shorts no YouTube, mas no TikTok é o próprio feed principal.");
+    criaCartao("Séries","Qual série tem o personagem Eleven?","Stranger Things.");
+    criaCartao("Games","Qual é o jogo mais jogado do estilo Battle Royale?","Fortnite.");
+    criaCartao("Música","Quem canta a música “As It Was”?","Harry Styles.");
+    criaCartao("Geek","Qual é o nome do martelo do Thor?","Mjolnir.");
+    criaCartao("Esportes","Qual jogador é chamado de CR7?","Cristiano Ronaldo.");
+    criaCartao("Curiosidades","Qual animal dorme até 20 horas por dia?","O bicho-preguiça.");
+    criaCartao("Cinema","Quem é o vilão principal em Vingadores: Ultimato?","Thanos.");
+    criaCartao("Internet","O que significa a sigla LOL nos chats?","Laughing Out Loud (rindo muito).");
+    criaCartao("Anime","Quem é o protagonista de Dragon Ball?","Goku.");
+  </script>
+</body>
+</html>
